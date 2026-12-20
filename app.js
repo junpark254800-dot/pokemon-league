@@ -10,7 +10,7 @@ $$("[data-dl-direct]").forEach(function(a){
   if (S.download){ a.href = S.download; a.target = "_blank"; a.rel = "noopener"; }
   else a.href = "#board";
 });
-if (S.version){ $("#verLine").textContent = "모드팩 " + S.version + " · 메모리 4GB 이상 권장"; $("#verSmall").textContent = S.version; }
+if (S.version) $("#verSmall").textContent = "버전: " + S.version;
 if (S.discord){ var d = $("#discordBtn"); d.href = S.discord; d.target = "_blank"; d.rel = "noopener"; d.hidden = false; }
 if (S.cards){ var c = $("#cardsLink"); c.href = S.cards; c.target = "_blank"; c.rel = "noopener"; c.hidden = false; }
 var old = $("#oldLink"); if (S.oldSite){ old.href = S.oldSite; old.target = "_blank"; old.rel = "noopener"; } else old.hidden = true;
