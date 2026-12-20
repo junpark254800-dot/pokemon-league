@@ -20,10 +20,10 @@ window.SITE = {
   cards: "https://league-cards.psi254800-3cc.workers.dev",
 
   // 지난 사이트 (맨 아래 링크)
-  oldSite: "v16/",
+  oldSite: "https://junpark254800-dot.github.io/pokemon-league/",
 
   // 공지 — 맨 위가 가장 최근. 줄을 복사해서 늘리면 돼요
   notices: [
-    { date: "12.20", tag: "공지", title: "정식 오픈 준비 중", body: "모드팩을 미리 받아 두면 오픈 날 바로 들어올 수 있어요. 예전 프로필에 덮어쓰지 말고 새로 가져와 주세요." },
+    { date: "12.20", tag: "공지", title: "포켓몬 리그 정식 오픈", body: "지금 바로 들어올 수 있어요. 새 모드팩을 받아서 예전 프로필에 덮어쓰지 말고 새로 가져와 주세요." },
   ],
 };
