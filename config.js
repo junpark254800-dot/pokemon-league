@@ -4,14 +4,21 @@
 //  주의: 따옴표(" ")와 쉼표(,)는 지우지 마세요.
 // ================================================================
 window.SITE = {
-  // 모드팩 다운로드 링크 (구글 드라이브 공유 링크) — 출시 모드팩 링크로 바꿔 주세요
-  download: "https://drive.google.com/file/d/1rJgggKj1u8lN5UmRFlOTfEeSfEOMD4et/view?usp=sharing",
+  // 서버를 열었나요?  false = 오픈 준비 중,  true = 운행 중 (사이트 문구와 다운로드 버튼이 같이 바뀌어요)
+  open: true,
+
+  // 출발 예정일 (오픈 준비 중일 때 보여요)
+  when: "12.26 토 / 12.27 일",
+  whenLong: "이번 주 토요일(12월 26일)이나 일요일(27일)",
+
+  // 모드팩 다운로드 링크 — open 을 true 로 바꾸기 전에 출시 모드팩 링크를 넣어 주세요
+  download: "https://drive.google.com/file/d/1weCyyVmUzzFeqXgj-aAgQ6MCJfzILxjm/view?usp=sharing",
 
   // 모드팩 버전 / 올린 날짜 (다운로드 버튼 아래에 표시)
-  version: "정식판 · 2026-12",
+  version: "1.0.0-1225 (316MB)",
 
   // 서버 주소 — 비워 두면 "디스코드 공지 확인" 문구가 나와요
-  server: "",
+  server: "tangy-wolf320.modrinth.gg",
 
   // 디스코드 초대 링크 — 비워 두면 버튼이 숨겨져요
   discord: "",
@@ -20,10 +27,10 @@ window.SITE = {
   cards: "https://league-cards.psi254800-3cc.workers.dev",
 
   // 지난 사이트 (맨 아래 링크)
-  oldSite: "https://junpark254800-dot.github.io/pokemon-league/",
+  oldSite: "https://junpark254800-dot.github.io/pokemon-league/v16/",
 
   // 공지 — 맨 위가 가장 최근. 줄을 복사해서 늘리면 돼요
   notices: [
-    { date: "12.20", tag: "공지", title: "포켓몬 리그 정식 오픈", body: "지금 바로 들어올 수 있어요. 새 모드팩을 받아서 예전 프로필에 덮어쓰지 말고 새로 가져와 주세요." },
+    { date: "12.25", tag: "오픈", title: "정식 오픈했어요", body: "위 「탑승 준비」에서 모드팩을 받고, 게임에서 멀티플레이 → 직접 연결에 서버 주소를 넣으면 들어올 수 있어요. 예전에 받은 모드팩으로는 들어올 수 없으니 꼭 새로 받아 주세요. 메모리는 6GB(램 8GB 컴퓨터는 5GB)로 맞춰 주세요." },
   ],
 };

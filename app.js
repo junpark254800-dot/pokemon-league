@@ -6,11 +6,18 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r || document).query
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- links from config ---------- */
+var ready = !!S.open;
 $$("[data-dl-direct]").forEach(function(a){
-  if (S.download){ a.href = S.download; a.target = "_blank"; a.rel = "noopener"; }
-  else a.href = "#board";
+  if (ready && S.download){ a.href = S.download; a.target = "_blank"; a.rel = "noopener"; }
+  else { a.removeAttribute("href"); a.classList.add("off"); a.setAttribute("aria-disabled", "true"); $("span", a).textContent = "오픈 준비 중"; }
 });
-if (S.version) $("#verSmall").textContent = "버전: " + S.version;
+$("#kicker").textContent = ready ? "정식 오픈 · 운행 중" : "오픈 준비 중 · " + (S.when || "곧");
+$("#h1em").textContent = ready ? "출발해요" : "곧 출발해요";
+$("#depWhen").textContent = ready ? "지금" : (S.when || "곧");
+$("#depNote").textContent = ready ? "모드팩을 받고 Modrinth 앱에서 가져오면 탑승 준비 끝" : "모드팩은 마지막 점검 중이에요. 열리면 여기서 바로 받을 수 있어요";
+$("#dlNote").textContent = ready ? "모드팩 파일은 꼭 Modrinth 앱으로 열어 주세요." : "모드팩 다운로드는 오픈 준비 중이에요. " + (S.whenLong || "곧") + "에 열려요.";
+$("#boardNow").textContent = ready ? "" : "1번은 지금 해 둘 수 있어요. 2번부터는 오픈하는 날 열려요.";
+if (ready && S.version) $("#verSmall").textContent = "버전: " + S.version;
 if (S.discord){ var d = $("#discordBtn"); d.href = S.discord; d.target = "_blank"; d.rel = "noopener"; d.hidden = false; }
 if (S.cards){ var c = $("#cardsLink"); c.href = S.cards; c.target = "_blank"; c.rel = "noopener"; c.hidden = false; }
 var old = $("#oldLink"); if (S.oldSite){ old.href = S.oldSite; old.target = "_blank"; old.rel = "noopener"; } else old.hidden = true;
@@ -25,7 +32,7 @@ if (S.server){
 /* ---------- departure board ---------- */
 var pad = function(n){ return (n < 10 ? "0" : "") + n; };
 var statusBox = $("#statusFlaps");
-"탑승 중".split("").forEach(function(ch, i){
+(ready ? "탑승 중" : "준비 중").split("").forEach(function(ch, i){
   var f = document.createElement("span"); f.className = "flap" + (ch === " " ? " gap" : ""); f.textContent = ch === " " ? "" : ch;
   if (!reduce){ f.style.animationDelay = (0.5 + i * 0.12) + "s"; f.classList.add("go"); }
   statusBox.appendChild(f);
@@ -36,78 +43,67 @@ function tick(){
 }
 tick(); setInterval(tick, 10000);
 
-/* ---------- regions ---------- */
+/* ---------- regions: 열차 창밖 여행 ---------- */
 var R = [
-  { name:"푸른들", time:"아침의 지방", sky:"morning",
-    desc:"과수원과 풍차, 모험이 시작되는 들판. 루버 덧창을 단 시골 마을이 이어지고, 첫 리그는 들판 한가운데 있어요.",
-    meta:[["체육관","8곳 · 1~8번 배지"],["볼거리","사파리존 · 배틀 타워"]],
-    shots:[["r1_sprout","새싹마을"],["r1_windmill","풍차 마을"],["r1_orchard","과수원"],["r1_league","푸른들 포켓몬 리그"]] },
-  { name:"백암산", time:"해질녘의 지방", sky:"sunset",
-    desc:"흰 바위 산맥 위의 산사와 온천. 창호지 문과 팔작지붕의 산마을을 지나 산 위의 리그로 올라가요.",
-    meta:[["체육관","8곳 · 9~16번 배지"],["볼거리","산사 · 온천 · 얼음 낚시"]],
-    shots:[["r2_temple","산사"],["r2_spring","온천 마을"],["r2_lake","설산 호숫가"],["r2_league","백암산 포켓몬 리그"]] },
-  { name:"남해 제도", time:"한낮의 지방", sky:"noon",
-    desc:"산호 해변과 섬을 잇는 바다. 격자창과 아치 회랑의 섬마을, 바다 밑 유리 통로까지 이어져요.",
-    meta:[["체육관","8곳 · 17~24번 배지"],["볼거리","난파선 · 해저 기지"]],
-    shots:[["r3_reef","암초 마을"],["r3_light","등대 섬"],["r3_shrine","바다 사당"],["r3_league","남해 포켓몬 리그"]] },
-  { name:"북부 고원", time:"밤의 지방", sky:"night",
-    desc:"설원과 연구탑, 마지막 지방. 석조 성채와 목조 회관 사이로 밤이면 창마다 불이 켜져요.",
-    meta:[["체육관","8곳 · 25~32번 배지"],["볼거리","폐광 · 미로 숲 · 수비대"]],
-    shots:[["r4_glacier","빙하 마을"],["r4_lab","연구탑"],["r4_town","고원 마을"],["r4_league","북부 포켓몬 리그"]] }
+  { name:"푸른들", sky:"morning", col:"#5f9a4a",
+    head:"아침의 지방에서 첫 배지를", desc:"과수원과 풍차가 있는 들판. 루버 덧창을 단 시골 마을을 지나 첫 리그까지 이어져요.",
+    meta:[["체육관","1~8번 배지"],["들를 곳","사파리존, 배틀 타워"]],
+    shots:[["r1_sprout","새싹마을"],["r1_wind","풍차 마을"],["r1_hill","언덕 마을"]] },
+  { name:"백암산", sky:"sunset", col:"#c0563a",
+    head:"흰 바위 산맥을 걸어 올라가요", desc:"창호지 문과 팔작지붕의 산마을, 산사와 온천을 지나 산 위의 리그로 향해요.",
+    meta:[["체육관","9~16번 배지"],["들를 곳","산사, 온천, 얼음 낚시"]],
+    shots:[["r2_mount","흰 바위 산길"],["r2_temple","산사"],["r2_league","백암산 포켓몬 리그"]] },
+  { name:"남해 제도", sky:"noon", col:"#2f8fa8",
+    head:"섬과 섬 사이, 바다를 건너요", desc:"산호 해변과 아치 회랑의 섬마을. 바다 밑에는 유리 통로도 있어요.",
+    meta:[["체육관","17~24번 배지"],["들를 곳","난파선, 해저 기지"]],
+    shots:[["r3_reef","암초 마을"],["r3_shrine","바다 사당"],["r3_light","등대 섬"]] },
+  { name:"북부 고원", sky:"night", col:"#5b6bb0",
+    head:"마지막 지방은 밤이 길어요", desc:"설원과 연구탑, 석조 성채. 밤이 되면 창마다 불이 켜지고 오로라가 떠요.",
+    meta:[["체육관","25~32번 배지"],["들를 곳","폐광, 미로 숲, 수비대"]],
+    shots:[["r4_snow","고원 가는 길"],["r4_rtower","연구탑"],["r4_league","북부 포켓몬 리그"]] }
 ];
-var routeTabs = $("#routeTabs"), prog = document.createElement("span");
-prog.className = "prog"; routeTabs.appendChild(prog);
-var rIdx = 0, sIdx = 0, shotImgs = $$("#rshot img"), shotFront = 0;
+var rIdx = 0, jSec = $("#regions"), jViews = $("#jViews"), jTunnel = $("#jTunnel"), jKey = "";
 R.forEach(function(r, i){
-  var b = document.createElement("button");
-  b.type = "button"; b.className = "stn"; b.setAttribute("role", "tab"); b.id = "stn" + i;
-  b.innerHTML = "<i>" + (i + 1) + "</i><b></b><small></small>";
-  $("b", b).textContent = r.name; $("small", b).textContent = r.time;
-  b.addEventListener("click", function(){ pickRegion(i); });
-  b.addEventListener("keydown", function(e){
-    var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (n){ e.preventDefault(); var j = (i + n + R.length) % R.length; pickRegion(j); $("#stn" + j).focus(); }
+  r.shots.forEach(function(sh, j){
+    var im = document.createElement("img"); im.src = "img/" + sh[0] + ".jpg"; im.alt = r.name + " " + sh[1]; im.decoding = "async"; if (i || j) im.loading = "lazy";
+    im.id = "jv" + i + "_" + j; jViews.appendChild(im);
   });
-  routeTabs.appendChild(b);
+  var b = document.createElement("button"); b.type = "button"; b.textContent = r.name; b.style.setProperty("--c", r.col);
+  b.addEventListener("click", function(){ goRegion(i); }); $("#jLine").appendChild(b);
 });
-function showShot(src, alt){
-  var next = shotImgs[1 - shotFront];
-  var swap = function(){ next.alt = alt; next.classList.add("on"); shotImgs[shotFront].classList.remove("on"); shotFront = 1 - shotFront; };
-  if (next.getAttribute("src") === src) swap();
-  else { next.onload = swap; next.src = src; if (next.complete) { next.onload = null; swap(); } }
+function goRegion(i){
+  var span = jSec.offsetHeight - window.innerHeight, y = jSec.offsetTop + span * (i + .3) / R.length;
+  if (window.__lenis) window.__lenis.scrollTo(y, { duration:1.6 }); else window.scrollTo({ top:y, behavior:reduce ? "auto" : "smooth" });
 }
-function pickShot(j){
-  var r = R[rIdx]; sIdx = j;
-  showShot("img/" + r.shots[j][0] + ".jpg", r.name + " · " + r.shots[j][1]);
-  $$("#rthumbs button").forEach(function(b, k){ b.setAttribute("aria-pressed", k === j ? "true" : "false"); });
+function journey(p){              // p: 0 ~ 4
+  p = Math.max(0, Math.min(R.length - .0001, p));
+  var i = Math.floor(p), f = p - i, r = R[i], n = r.shots.length, j = Math.min(n - 1, Math.floor(f * n)), g = f * n - j;
+  $$("img", jViews).forEach(function(im){ var on = im.id === "jv" + i + "_" + j; im.classList.toggle("on", on); if (on) im.style.setProperty("--x", ((.5 - g) * 7).toFixed(2) + "%"); });
+  // 지방이 바뀌는 곳에서 터널을 지남
+  var q = Math.round(p), d = q > 0 && q < R.length ? (p - q) / .11 : 9;
+  jTunnel.style.transform = Math.abs(d) < 1 ? "translate3d(" + (-d * 128).toFixed(1) + "%,0,0)" : "translate3d(140%,0,0)";
+  $("#jPlace").textContent = r.shots[j][1];
+  if (jKey !== i){
+    jKey = rIdx = i; jSec.style.setProperty("--c", r.col);
+    $("#jName").textContent = r.name; $("#jPrev").textContent = i ? R[i - 1].name : "새싹역"; $("#jNext").textContent = i < 3 ? R[i + 1].name : "종점";
+    $("#jHead").textContent = r.head; $("#jDesc").textContent = r.desc;
+    $("#jMeta").innerHTML = r.meta.map(function(m){ return "<div><dt>" + m[0] + "</dt><dd>" + m[1] + "</dd></div>"; }).join("");
+    $$("#jLine button").forEach(function(b, k){ b.classList.toggle("past", k < i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    if (!reduce && $("#jText").animate) $("#jText").animate([{ opacity:0 }, { opacity:1 }], { duration:500, easing:"ease-out" });
+    if (typeof onScroll === "function" && secs) onScroll();
+  }
 }
-function pickRegion(i){
-  rIdx = i; var r = R[i];
-  $$(".stn").forEach(function(b, k){
-    b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1;
-    b.classList.toggle("past", k < i);
-  });
-  prog.style.width = (75 * i / 3) + "%";
-  $("#rinfo").setAttribute("aria-labelledby", "stn" + i);
-  $("#rtime").textContent = String(i + 1).padStart(2, "0") + " · " + r.time;
-  $("#rname").textContent = r.name;
-  $("#rdesc").textContent = r.desc;
-  $("#rmeta").innerHTML = r.meta.map(function(m){ return "<div><dt>" + m[0] + "</dt><dd>" + m[1] + "</dd></div>"; }).join("");
-  var th = $("#rthumbs"); th.innerHTML = "";
-  r.shots.forEach(function(s, j){
-    var b = document.createElement("button");
-    b.type = "button"; b.setAttribute("aria-label", s[1]);
-    b.innerHTML = '<img loading="lazy" alt="" src="img/' + s[0] + '.jpg">';
-    b.addEventListener("click", function(){ pickShot(j); stopAuto(); });
-    th.appendChild(b);
-  });
-  pickShot(0);
+var secs = null; journey(0);
+if (window.gsap && window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis && !reduce && matchMedia("(pointer:fine)").matches){
+    var ln = window.__lenis = new Lenis({ lerp:.11, anchors:{ offset:-64 } });
+    ln.on("scroll", ScrollTrigger.update); gsap.ticker.add(function(t){ ln.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
+    document.documentElement.style.scrollBehavior = "auto";
+  }
+  var jp = { v:0 };
+  gsap.to(jp, { v:R.length, ease:"none", scrollTrigger:{ trigger:jSec, start:"top top", end:"bottom bottom", scrub:reduce ? true : .6 }, onUpdate:function(){ journey(jp.v); } });
 }
-pickRegion(0);
-var auto = null;
-function startAuto(){ if (reduce || auto) return; auto = setInterval(function(){ pickShot((sIdx + 1) % R[rIdx].shots.length); }, 4500); }
-function stopAuto(){ clearInterval(auto); auto = null; }
-$$(".stn").forEach(function(b){ b.addEventListener("click", function(){ stopAuto(); startAuto(); }); });
 
 /* ---------- music ---------- */
 var audio = $("#audio"), cur = 0, group = "전체", dragging = false;
@@ -189,9 +185,69 @@ var nl = $("#notices");
 });
 if (!nl.children.length) nl.innerHTML = '<li><time>—</time><span class="tag">공지</span><div><h3>아직 공지가 없어요</h3></div></li>';
 
+/* ---------- trailer ---------- */
+var tv = $("#trailerVid"), tb = $("#trailerBtn");
+tb.addEventListener("click", function(){ tb.hidden = true; tv.controls = true; if (typeof audio !== "undefined") audio.pause(); tv.play().catch(function(){ tb.hidden = false; }); });
+tv.addEventListener("ended", function(){ tv.controls = false; tb.hidden = false; tv.load(); });
+$("#ctaPlay").addEventListener("click", function(){ if (!tb.hidden) tb.click(); });
+
+/* ---------- rumors (게임 속 수수께끼 수첩 문장) ---------- */
+var RU = [
+  ["남해 제도","밤마다 이상한 기차 소리가 들린다. 오래전 폭풍에 사라진 어촌으로 가는 열차라고 한다."],
+  ["푸른들","숲에서 분홍빛의 작은 무언가가 하루 종일 따라다녔다. 돌아보면 사라지고 웃음소리만 남았다."],
+  ["북부 고원","그믐밤마다 같은 악몽을 꾼다는 마을. 검은 언덕과 붉은 눈이 보인다고 한다."],
+  ["백암산","산꼭대기 하얀 석판 한가운데에 피리 모양의 홈이 패어 있다."],
+  ["남해 제도","등대지기는 보름밤 모래톱에 떨어지는 초승달 모양 깃털 이야기를 들려준다."],
+  ["백암산","세 영웅이 도깨비를 물리쳤다는 탈 축제. 그런데 사당 뒤 숲에는 아직 무언가가 산다고 한다."],
+  ["북부 고원","이 성벽은 옛날 두 영웅이 지켰다. 하나는 검을, 하나는 방패를 들고."],
+  ["푸른들","별똥별이 떨어진 자리에 이상한 돌이 남는다. 셋이 모이면 서로를 부르듯 운다고 한다."],
+  ["남해 제도","부서진 수조와 철창이 남은 깊은 방. 안쪽에서 바깥으로 깨져 있었다."],
+  ["북부 고원","왕에게는 눈보라의 말과 그림자의 말이 있었다. 황금 당근을 나눠 먹던 사이였다고 한다."],
+  ["백암산","바위 지대 용암 못 가운데 검은 돌섬에서 쇳소리 같은 울음이 들린다."],
+  ["남해 제도","해저 기지 깊은 수조실에서 밤마다 누군가 옛 노래를 부른다고 한다."]
+], ruAt = 0;
+function rumors(){
+  var box = $("#rumors"); box.innerHTML = "";
+  for (var i = 0; i < 3; i++){
+    var r = RU[(ruAt + i) % RU.length], el = document.createElement("article");
+    el.innerHTML = "<p></p><footer><span></span><b>주인 없음</b></footer>"; $("p", el).textContent = r[1]; $("span", el).textContent = r[0];
+    if (!reduce) el.style.animationDelay = i * 90 + "ms"; box.appendChild(el);
+  }
+  ruAt = (ruAt + 3) % RU.length;
+}
+rumors(); $("#rumMore").addEventListener("click", rumors);
+
+/* ---------- boarding pass ---------- */
+var GOAL = ["첫 배지 따기","전설 만나기","도감 채우기","내 집 꾸미기","챔피언 되기","그냥 구경"], TYPE = [["풀","#5a9b4c"],["불꽃","#c9512c"],["물","#3a78b8"],["전기","#c79a1e"],["비밀","#6a5a8c"]];
+var pg = 0, pt = 0, cv = $("#pcanvas"), cx = cv.getContext("2d"), bgImg = new Image(), emb = new Image(); bgImg.onload = emb.onload = pass; bgImg.src = "img/pass.jpg"; emb.src = "img/emblem.png";
+function opts(id, list, get, set){ var b = $(id); list.forEach(function(v, i){ var e = document.createElement("button"); e.type = "button"; e.textContent = Array.isArray(v) ? v[0] : v; e.setAttribute("aria-pressed", i === get() ? "true" : "false"); e.addEventListener("click", function(){ set(i); $$("button", b).forEach(function(x, k){ x.setAttribute("aria-pressed", k === i ? "true" : "false"); }); pass(); }); b.appendChild(e); }); }
+opts("#pgoal", GOAL, function(){ return pg; }, function(i){ pg = i; }); opts("#ptype", TYPE, function(){ return pt; }, function(i){ pt = i; });
+function seat(n){ var h = 7; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 9973; return (h % 8 + 1) + "호차 " + (h % 24 + 1) + "ABCD".charAt(h % 4); }
+function pass(){
+  var W = 1200, H = 640, n = ($("#pname").value || "").trim(), col = TYPE[pt][1], s = '"Hahmlet",serif', m = '"IBM Plex Sans KR",sans-serif';
+  cx.clearRect(0, 0, W, H); cx.save(); cx.beginPath(); cx.roundRect(0, 0, W, H, 18); cx.clip();
+  cx.fillStyle = "#f4ecde"; cx.fillRect(0, 0, W, H);
+  if (bgImg.naturalWidth){ var iw = bgImg.naturalWidth, ih = bgImg.naturalHeight, k = Math.max(W / iw, 300 / ih); cx.drawImage(bgImg, (W - iw * k) / 2, (300 - ih * k) * .55, iw * k, ih * k); cx.fillStyle = "#f4ecde"; cx.fillRect(0, 300, W, H); }
+  cx.fillStyle = col; cx.fillRect(0, 300, W, 10);
+  var g = cx.createLinearGradient(0, 0, 0, 150); g.addColorStop(0, "rgba(18,14,12,.9)"); g.addColorStop(1, "rgba(18,14,12,0)"); cx.fillStyle = g; cx.fillRect(0, 0, W, 150);
+  if (emb.naturalWidth) cx.drawImage(emb, 40, 28, 52, 52);
+  cx.fillStyle = "#f4ecde"; cx.textBaseline = "alphabetic"; cx.font = "700 30px " + s; cx.fillText("포켓몬 리그 첫 열차", 108, 65);
+  cx.textAlign = "right"; cx.font = "600 24px " + m; cx.fillText(ready ? "운행 중" : (S.when || ""), W - 44, 63); cx.textAlign = "left";
+  cx.fillStyle = "#6d5d4f"; cx.font = "500 20px " + m; cx.fillText("트레이너", 48, 362); cx.fillText("행선지", 48, 490); cx.fillText("첫 파트너", 330, 490); cx.fillText("좌석", 560, 490);
+  cx.fillStyle = "#231a14"; var fs = 64; do { cx.font = "700 " + fs + "px " + s; fs -= 4; } while (cx.measureText(n || "이름 없는 트레이너").width > 740 && fs > 24); if (!n) cx.fillStyle = "#b3a491"; cx.fillText(n || "이름 없는 트레이너", 48, 430);
+  cx.fillStyle = "#231a14"; cx.font = "700 34px " + s; cx.fillText("새싹마을", 48, 534); cx.fillText(TYPE[pt][0] + " 타입", 330, 534); cx.fillText(seat(n || "?"), 560, 534);
+  cx.fillStyle = "#6d5d4f"; cx.font = "500 20px " + m; cx.fillText("첫 목표", 48, 596); cx.fillStyle = col; cx.font = "700 24px " + s; cx.fillText(GOAL[pg], 126, 597);
+  cx.restore(); cx.save(); cx.globalCompositeOperation = "destination-out"; [310, 640].forEach(function(y){ cx.beginPath(); cx.arc(850, y === 310 ? 305 : 640, 20, 0, 7); cx.fill(); }); cx.restore();
+  cx.setLineDash([10, 10]); cx.strokeStyle = "rgba(35,26,20,.35)"; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(850, 334); cx.lineTo(850, 612); cx.stroke(); cx.setLineDash([]);
+  cx.save(); cx.translate(1025, 470); cx.rotate(-.14); cx.strokeStyle = cx.fillStyle = "#a3202c"; cx.globalAlpha = .88; cx.lineWidth = 6; cx.beginPath(); cx.arc(0, 0, 104, 0, 7); cx.stroke(); cx.lineWidth = 2; cx.beginPath(); cx.arc(0, 0, 92, 0, 7); cx.stroke();
+  cx.textAlign = "center"; cx.font = "700 42px " + s; cx.fillText("첫 탑승", 0, 4); cx.font = "600 22px " + m; cx.fillText("2026. 12", 0, 42); cx.restore();
+}
+$("#pname").addEventListener("input", pass); pass(); if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 40px "Hahmlet"', "첫 열차"), document.fonts.load('600 20px "IBM Plex Sans KR"', "이름")]).then(pass, pass);
+$("#psave").addEventListener("click", function(){ pass(); cv.toBlob(function(b){ var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "포켓몬리그_승차권.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); }); });
+
 /* ---------- scroll: bar, rail, sky, reveal ---------- */
 var bar = $("#bar"), body = document.body;
-var secs = $$("[data-sky]");
+secs = $$("[data-sky]");
 var stops = $$(".rail a"), navs = $$(".nav a");
 function onScroll(){
   var y = window.scrollY, vh = window.innerHeight;
@@ -201,6 +257,7 @@ function onScroll(){
   var mid = y + vh * .45, active = secs[0];
   secs.forEach(function(s){ if (s.offsetTop <= mid) active = s; });
   var sky = active.getAttribute("data-sky");
+  body.classList.toggle("in-journey", active.id === "regions");
   if (active.id === "regions") sky = R[rIdx].sky === "night" ? "night" : R[rIdx].sky;
   if (body.getAttribute("data-sky") !== sky) body.setAttribute("data-sky", sky);
   var id = active.id === "facts" ? "top" : (active.id || "news");
@@ -217,15 +274,12 @@ function onScroll(){
 window.addEventListener("scroll", onScroll, { passive:true });
 window.addEventListener("resize", onScroll);
 onScroll();
-$$(".stn").forEach(function(b){ b.addEventListener("click", onScroll); });
 if (reduce){ var hv = $("#heroVid"); if (hv){ hv.removeAttribute("autoplay"); hv.pause(); } }
 
-// region auto-advance only while visible
 if ("IntersectionObserver" in window){
-  new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) startAuto(); else stopAuto(); }); }, { threshold:.35 }).observe($("#regions"));
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold:.12, rootMargin:"0px 0px -40px 0px" });
-  $$(".sec-head, .route, .rstage, .tile, .ticket, .board-info section, .player, .notices li").forEach(function(el, i){
-    el.classList.add("rv"); el.style.transitionDelay = (el.classList.contains("tile") || el.classList.contains("ticket") ? (i % 4) * 70 : 0) + "ms"; io.observe(el);
+  $$(".d-row figure").forEach(function(el, i){
+    el.classList.add("rv"); io.observe(el);
   });
-} else startAuto();
+}
 })();

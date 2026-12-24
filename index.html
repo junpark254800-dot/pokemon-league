@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포켓몬 리그 — 정식 오픈</title>
-<meta name="claude:search" content="마인크래프트 Cobblemon 포켓몬 서버 「포켓몬 리그」의 정식 오픈 소개 사이트. 열차 출발 안내판 모양의 운행 안내, 네 지방 노선도와 게임 스크린샷, 즐길 거리, 설치 승차권 4단계, 오리지널 사운드트랙 플레이어, 공지가 있어요. 진홍·상아·금색의 어두운 게임 런칭 페이지.">
+<title>포켓몬 리그 — 이번 주말 출발</title>
+<meta name="claude:search" content="마인크래프트 Cobblemon 포켓몬 서버 「포켓몬 리그」의 오픈 안내 사이트. 예고편, 이름을 넣어 만드는 승차권, 아직 아무도 채우지 못한 기록판, 열차 출발 안내판, 네 지방 노선도와 게임 스크린샷, 즐길 거리, 설치 승차권 4단계, 오리지널 사운드트랙 플레이어, 공지가 있어요. 진홍·상아·금색의 어두운 게임 런칭 페이지.">
 <meta name="description" content="친구들과 같은 출발선에서 걷는 마인크래프트 포켓몬 서버. 네 지방, 체육관 배지 32개, 전설은 서버에 단 한 명.">
-<meta property="og:title" content="포켓몬 리그 — 정식 오픈">
-<meta property="og:description" content="새싹마을행 첫 열차가 출발해요.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:title" content="포켓몬 리그 — 이번 주말 출발">
+<meta property="og:description" content="12월 26일(토)이나 27일(일), 새싹마을행 첫 열차. 전설 53종의 주인은 아직 0명.">
+<meta property="og:image" content="https://junpark254800-dot.github.io/pokemon-league/img/og.jpg">
 <meta name="theme-color" content="#120e0c">
 <link rel="icon" href="img/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,19 +24,24 @@
 <header class="bar" id="bar">
   <a class="brand" href="#top" aria-label="포켓몬 리그 처음으로"><img src="img/emblem.png" alt="" width="26" height="26"><span class="brand-t">POKÉMON LEAGUE</span></a>
   <nav class="nav" aria-label="사이트 메뉴">
+    <a href="#trailer">예고편</a>
+    <a href="#first">첫 기록</a>
     <a href="#regions">네 지방</a>
     <a href="#play">즐길 거리</a>
     <a href="#board">탑승 준비</a>
     <a href="#music">음악</a>
     <a href="#news">공지</a>
   </nav>
-  <a class="btn gold sm" href="#board"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg><span>시작하기</span></a>
+  <a class="btn gold sm" href="#pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg><span>승차권 만들기</span></a>
 </header>
 
 <!-- route rail: a train marker follows the scroll -->
 <nav class="rail" aria-label="구간 바로 가기">
   <span class="rail-line" aria-hidden="true"><i id="railFill"></i></span>
   <a href="#top" data-stop="top"><b>출발</b></a>
+  <a href="#trailer" data-stop="trailer"><b>예고편</b></a>
+  <a href="#first" data-stop="first"><b>첫 기록</b></a>
+  <a href="#pass" data-stop="pass"><b>승차권</b></a>
   <a href="#regions" data-stop="regions"><b>네 지방</b></a>
   <a href="#play" data-stop="play"><b>즐길 거리</b></a>
   <a href="#board" data-stop="board"><b>탑승 준비</b></a>
@@ -53,19 +58,15 @@
   </div>
   <div class="hero-in wrap">
     <div class="hero-copy">
-      <p class="kicker rise" style="--d:0"><span class="pulse" aria-hidden="true"></span><span>정식 오픈 · 운행 중</span></p>
-      <h1 class="rise" style="--d:1">새싹마을행<br>첫 열차가 <em>출발해요</em></h1>
+      <p class="kicker rise" style="--d:0"><span class="pulse" aria-hidden="true"></span><span id="kicker">오픈 준비 중</span></p>
+      <h1 class="rise" style="--d:1">새싹마을행<br>첫 열차가 <em id="h1em">곧 출발해요</em></h1>
       <p class="lede rise" style="--d:2">친구들과 같은 출발선에서 걷는 마인크래프트 포켓몬 서버. <br class="pc">네 지방, 서른두 개의 배지, 그리고 서버에 단 한 명뿐인 전설.</p>
       <div class="cta rise" style="--d:3">
-        <a class="btn gold" href="#board"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>시작하기</a>
+        <a class="btn gold" href="#trailer" id="ctaPlay"><svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M4.5 2.5v11l9-5.5z"/></svg>예고편 보기</a>
+        <a class="btn line" href="#pass">내 승차권 만들기</a>
         <a class="btn line" href="#" id="discordBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M19.6 5.2A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12 12 0 0 0 11.6 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.8ZM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>디스코드</a>
       </div>
-      <ol class="quick rise" style="--d:4" aria-label="시작 순서">
-        <li><a href="#t1"><i>1</i>Modrinth 앱 설치</a></li>
-        <li><a href="#t2"><i>2</i>모드팩 받기</a></li>
-        <li><a href="#t3"><i>3</i>앱으로 열고 플레이</a></li>
-      </ol>
-      <p class="ver rise" style="--d:4">모드팩 파일만 받아서는 실행되지 않아요. 꼭 <b>Modrinth 앱</b>으로 열어 주세요.</p>
+      <p class="ver rise" style="--d:4" id="dlNote"></p>
     </div>
 
     <!-- departure board -->
@@ -76,13 +77,13 @@
       </div>
       <div class="dep-row">
         <div><small>행선지</small><strong>새싹마을</strong></div>
-        <div><small>열차</small><strong class="mono">LG-001</strong></div>
+        <div><small>출발 예정</small><strong class="mono" id="depWhen"></strong></div>
       </div>
       <div class="dep-status" aria-label="운행 상태">
         <small>운행 상태</small>
         <div class="flaps" id="statusFlaps"></div>
       </div>
-      <p class="dep-note">모드팩을 받고 Modrinth 앱에서 가져오면 탑승 준비 끝</p>
+      <p class="dep-note" id="depNote"></p>
       <div class="dep-stops" aria-hidden="true"><span>새싹마을</span><i></i><span>백암산</span><i></i><span>남해 제도</span><i></i><span>북부 고원</span></div>
     </aside>
   </div>
@@ -96,28 +97,73 @@
     <div><b data-n="45">45</b><span>마을</span></div>
     <div><b data-n="32">32</b><span>체육관 배지</span></div>
     <div><b data-n="16">16</b><span>사천왕</span></div>
-    <div><b data-n="1">1</b><span>전설의 주인<em>서버 전체에서</em></span></div>
+    <div><b>53</b><span>전설<em>종마다 주인은 단 한 명</em></span></div>
   </div>
 </section>
 
-<!-- 02 REGIONS -->
-<section class="sec regions" id="regions" data-sky="morning">
+<!-- TRAILER -->
+<section class="sec trailer" id="trailer" data-sky="dawn">
   <div class="wrap">
-    <header class="sec-head">
-      <p class="no">02 <span>ROUTE</span></p>
-      <h2>한 땅으로 이어진<br>네 개의 지방</h2>
-      <p class="sub">한 지방에 체육관 여덟 곳, 마지막엔 그 지방의 포켓몬 리그. 열차와 비행 택시로도, 걸어서도 넘어가요.</p>
-    </header>
-    <div class="route" role="tablist" aria-label="지방 선택" id="routeTabs"></div>
-    <div class="rstage">
-      <figure class="rshot" id="rshot"><img class="on" alt="" src="img/r1_sprout.jpg"><img alt="" src="img/r1_windmill.jpg"></figure>
-      <div class="rinfo" id="rinfo" role="tabpanel" aria-live="polite">
-        <p class="rtime" id="rtime"></p>
-        <h3 id="rname"></h3>
-        <p id="rdesc"></p>
-        <dl class="rmeta" id="rmeta"></dl>
-        <div class="rthumbs" id="rthumbs" role="group" aria-label="사진 고르기"></div>
+    <header class="sec-head"><h2>열차 창밖으로<br>보게 될 풍경</h2><p class="sub">전부 서버 안에서 직접 찍은 화면이에요. 소리를 켜고 봐 주세요.</p></header>
+    <div class="screen" id="screen">
+      <video id="trailerVid" src="img/trailer.mp4" poster="img/trailer.jpg" preload="none" playsinline controlslist="nodownload"></video>
+      <button class="playbtn" id="trailerBtn" type="button" aria-label="예고편 재생"><svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M4.5 2.5v11l9-5.5z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST RECORDS -->
+<section class="sec first" id="first" data-sky="night">
+  <div class="wrap">
+    <header class="sec-head"><h2>아직 아무 이름도<br>적히지 않았어요</h2><p class="sub">첫 배지를 딴 사람, 첫 챔피언, 전설을 데려간 단 한 명. 서버가 열리는 날에는 전부 빈칸이에요.</p></header>
+    <ol class="ledger">
+      <li><span>푸른들 첫 챔피언</span><i></i><b>비어 있음</b></li>
+      <li><span>백암산 첫 챔피언</span><i></i><b>비어 있음</b></li>
+      <li><span>남해 제도 첫 챔피언</span><i></i><b>비어 있음</b></li>
+      <li><span>북부 고원 첫 챔피언</span><i></i><b>비어 있음</b></li>
+      <li><span>체육관 최초 승리 32곳</span><i></i><b>0 / 32</b></li>
+      <li><span>전설의 주인</span><i></i><b>0 / 53</b></li>
+    </ol>
+    <h3 class="rum-h">벌써 도는 소문</h3>
+    <p class="sub rum-s">마을 사람들이 하는 이야기예요. 어느 전설 이야기인지는 가 봐야 알 수 있어요.</p>
+    <div class="rumors" id="rumors"></div>
+    <button class="btn line" id="rumMore" type="button">다른 소문 듣기</button>
+  </div>
+</section>
+
+<!-- BOARDING PASS -->
+<section class="sec pass" id="pass" data-sky="morning">
+  <div class="wrap pass-in">
+    <div>
+      <header class="sec-head"><h2>미리 끊어 두는<br>첫 열차 승차권</h2><p class="sub">이름을 넣고 가고 싶은 곳을 고르면 승차권 그림이 나와요. 저장해서 친구들한테 자랑해 주세요.</p></header>
+      <form class="pform" id="pform" onsubmit="return false">
+        <label for="pname">트레이너 이름</label>
+        <input id="pname" maxlength="12" placeholder="마인크래프트 닉네임" autocomplete="off">
+        <fieldset><legend>제일 먼저 하고 싶은 것</legend><div class="opts" id="pgoal"></div></fieldset>
+        <fieldset><legend>첫 파트너 타입</legend><div class="opts" id="ptype"></div></fieldset>
+        <div class="cta"><button class="btn gold" id="psave" type="button">그림으로 저장</button></div>
+      </form>
+    </div>
+    <canvas id="pcanvas" width="1200" height="640" role="img" aria-label="내 승차권 미리보기"></canvas>
+  </div>
+</section>
+
+<!-- 02 REGIONS : 열차 창밖 여행 -->
+<section class="journey" id="regions" data-sky="morning" aria-label="네 지방 여행">
+  <div class="j-stick">
+    <div class="j-win" id="jWin">
+      <div class="j-views" id="jViews"></div>
+      <div class="j-tunnel" id="jTunnel" aria-hidden="true"></div>
+      <div class="j-glass" aria-hidden="true"></div>
+      <p class="j-place" id="jPlace"></p>
+    </div>
+    <div class="j-sill wrap">
+      <div class="j-sign" aria-hidden="true"><b id="jName"></b><i></i><span id="jPrev"></span><span id="jNext"></span></div>
+      <div class="j-text" id="jText" aria-live="polite">
+        <h2 id="jHead"></h2><p id="jDesc"></p>
+        <dl class="j-meta" id="jMeta"></dl>
       </div>
+      <div class="j-line" id="jLine" role="group" aria-label="지방으로 이동"></div>
     </div>
   </div>
 </section>
@@ -126,40 +172,32 @@
 <section class="sec play" id="play" data-sky="noon">
   <div class="wrap">
     <header class="sec-head">
-      <p class="no">03 <span>ADVENTURE</span></p>
       <h2>배지만 모으는<br>서버가 아니에요</h2>
       <p class="sub">배틀을 안 해도 하루가 모자라게. 테스트 서버에서 친구들이 보내 준 제보로 하나씩 다듬었어요.</p>
     </header>
-    <div class="bento">
-      <article class="tile t-wide">
-        <img src="img/r1_league.jpg" alt="들판 한가운데의 푸른들 포켓몬 리그" loading="lazy">
-        <div class="tt"><span class="tag">배틀</span><h3>체육관 32곳, 리그 네 곳</h3><p>배지는 1번부터 순서대로. 사천왕을 넘어 공식 챔피언을 이기면, 챔피언 홀에서 <b>지금 왕좌에 앉은 친구의 분신</b>과 타이틀 매치를 벌여요.</p></div>
+    <div class="day">
+      <article class="d-row">
+        <figure><img src="img/p_gym.jpg" alt="등불이 늘어선 체육관 통로를 걸어 들어가는 트레이너" loading="lazy"></figure>
+        <div><h3>체육관 32곳, 리그 네 곳</h3><p>배지는 1번부터 순서대로 도전해요. 사천왕을 넘어 공식 챔피언을 이기면, 챔피언 홀에서 <b>지금 왕좌에 앉은 친구의 분신</b>과 타이틀 매치를 벌여요.</p></div>
       </article>
-      <article class="tile t-tall legend">
-        <img src="img/r2_league.jpg" alt="" loading="lazy">
-        <div class="tt"><span class="tag gold">전설</span><h3>전설은<br>단 한 사람을 골라요</h3><p>서버에서 처음 맞이한 한 명만 동료로 데려가요. 실마리는 박사님과 마을 노인의 옛이야기 속에.</p></div>
+      <article class="d-row">
+        <figure><img src="img/p_fish.jpg" alt="노을 지는 바닷가에서 낚시하는 트레이너와 파이리" loading="lazy"></figure>
+        <div><h3>오늘은 배틀을 쉬는 날</h3><p>낚시, 텃밭, 목장, 집 꾸미기. 마을 의뢰를 끝낼수록 평판이 올라 이웃들의 인사가 달라져요.</p></div>
       </article>
-      <article class="tile">
-        <img src="img/r1_town.jpg" alt="" loading="lazy">
-        <div class="tt"><span class="tag">생활</span><h3>내 집과 마을</h3><p>집, 텃밭, 목장. 의뢰를 끝낼수록 마을 평판이 올라요.</p></div>
+      <article class="d-row">
+        <figure><img src="img/p_stars.jpg" alt="밤길에서 유성우를 올려다보는 트레이너" loading="lazy"></figure>
+        <div><h3>날씨와 밤이 바꾸는 하루</h3><p>유성우, 오로라, 안개, 폭염. 특별한 날씨에는 평소에 못 보던 포켓몬이 나와요. 소식은 날씨 뉴스에서 먼저 알려 줘요.</p></div>
       </article>
-      <article class="tile contain">
-        <img src="img/v16_runes.jpg" alt="" loading="lazy">
-        <div class="tt"><span class="tag">대장간</span><h3>+10까지 강화</h3><p>각인석과 지방 세트 효과.</p></div>
-      </article>
-      <article class="tile contain card">
-        <img src="img/ui_card.jpg" alt="" loading="lazy">
-        <div class="tt"><span class="tag">카드</span><h3>리그 카드</h3><p>게임과 웹이 이어진 카드 배틀.</p><a class="tlink" href="#" id="cardsLink" hidden>카드 사이트 →</a></div>
-      </article>
-      <article class="tile">
-        <img src="img/feat_explore.jpg" alt="" loading="lazy">
-        <div class="tt"><span class="tag">탐험</span><h3>사파리존과 명소</h3><p>서식지 26곳, 난파선, 폐광, 미로 숲.</p></div>
-      </article>
-      <article class="tile t-wide2">
-        <img src="img/v12_tower.jpg" alt="" loading="lazy">
-        <div class="tt"><span class="tag">시설</span><h3>배틀 타워 · 팩토리 · 무한 배틀</h3><p>네 지방을 다 마친 뒤에도 끝나지 않아요.</p></div>
+      <article class="d-row">
+        <figure><img src="img/p_wood.jpg" alt="침엽수 숲길을 걷는 트레이너" loading="lazy"></figure>
+        <div><h3>전설은 단 한 사람을 골라요</h3><p>서버에서 처음 맞이한 한 명만 동료로 데려가요. 실마리는 박사님과 마을 노인의 옛이야기 속에 있어요.</p></div>
       </article>
     </div>
+    <ul class="also">
+      <li><img src="img/ui_card.jpg" alt="리그 카드" loading="lazy"><div><h3>리그 카드</h3><p>게임과 웹이 이어진 카드 배틀.</p><a class="tlink" href="#" id="cardsLink" hidden>카드 사이트 열기</a></div></li>
+      <li><img src="img/v16_runes.jpg" alt="각인석" loading="lazy"><div><h3>대장간</h3><p>+10까지 강화하고 각인석으로 세트 효과를.</p></div></li>
+      <li><img src="img/r1_tower.jpg" alt="배틀 타워" loading="lazy"><div><h3>배틀 타워와 팩토리</h3><p>네 지방을 마친 뒤에도 끝나지 않아요.</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -167,9 +205,8 @@
 <section class="sec board" id="board" data-sky="sunset">
   <div class="wrap">
     <header class="sec-head">
-      <p class="no">04 <span>BOARDING</span></p>
-      <h2>승차권은<br>다섯 단계면 끝나요</h2>
-      <p class="sub">처음이어도 순서대로 따라 하면 새싹마을에 도착해요. 마인크래프트 자바 에디션 정품 계정이 필요해요.</p>
+      <h2>설치는<br>다섯 단계면 끝나요</h2>
+      <p class="sub"><b id="boardNow"></b> 처음이어도 순서대로 따라 하면 새싹마을에 도착해요. 마인크래프트 자바 에디션 정품 계정이 필요해요.</p>
     </header>
     <ol class="tickets">
       <li class="ticket" id="t1">
@@ -188,7 +225,7 @@
           <li><code>.mrpack</code> 파일 하나를 받아요. <span id="verSmall"></span></li>
           <li>압축을 풀지 말고 그대로 둬요. 이 파일은 혼자서는 실행되지 않아요.</li>
         </ol>
-        <a class="tbtn gold" href="#" data-dl-direct>모드팩 받기 ↓</a>
+        <a class="tbtn gold" href="#" data-dl-direct><span>모드팩 받기 ↓</span></a>
       </li>
       <li class="ticket" id="t3">
         <span class="tno">03</span>
@@ -203,15 +240,15 @@
         <span class="tno">04</span>
         <h3>메모리 맞추고 실행</h3>
         <ol class="mini">
-          <li>「포켓몬 리그」 → <b>설정(⚙)</b> → <b>Java 및 메모리</b>에서 메모리를 <b>6GB</b> 정도로 (최소 4GB).</li>
+          <li>「포켓몬 리그」 → <b>설정(⚙)</b> → <b>Java 및 메모리</b>에서 메모리를 <b>6GB</b>로 (램 8GB 컴퓨터는 5GB).</li>
           <li><b>▶ 플레이</b>. 처음 켤 때는 모드 100여 개를 불러오느라 몇 분 걸려요. 꺼진 줄 알고 끄지 마세요.</li>
         </ol>
       </li>
       <li class="ticket" id="t5">
         <span class="tno">05</span>
         <h3>서버 접속</h3>
-        <div id="srvNone"><ol class="mini"><li>타이틀 화면 → <b>멀티플레이</b> → <b>서버 추가</b>.</li><li>서버 주소는 디스코드 공지를 확인해 주세요.</li></ol></div>
-        <div id="srvBox" hidden><button class="srv" id="srvCopy" type="button"><code id="srv"></code><span id="srvMsg">복사</span></button><ol class="mini"><li>주소를 복사해요.</li><li>타이틀 화면 → <b>멀티플레이</b> → <b>서버 추가</b> → 붙여넣기 → 접속.</li></ol></div>
+        <div id="srvNone"><ol class="mini"><li>타이틀 화면 → <b>멀티플레이</b> → <b>직접 연결</b>.</li><li>서버 주소는 오픈하는 날 디스코드에 올릴게요.</li></ol></div>
+        <div id="srvBox" hidden><button class="srv" id="srvCopy" type="button"><code id="srv"></code><span id="srvMsg">복사</span></button><ol class="mini"><li>위 주소를 눌러 복사해요.</li><li>타이틀 화면 → <b>멀티플레이</b> → <b>직접 연결</b>을 눌러요.</li><li>주소 칸에 붙여넣고(<b>Ctrl+V</b>) <b>서버 참여</b>를 누르면 접속돼요.</li></ol></div>
       </li>
     </ol>
 
@@ -231,7 +268,7 @@
         <h3>막힐 때</h3>
         <ul class="ticks">
           <li><b>모드팩 파일을 눌러도 안 열려요</b> → 3단계처럼 Modrinth 앱의 ＋ → 파일에서로 열어요.</li>
-          <li><b>로딩 중에 꺼져요</b> → 메모리가 모자라요. 4단계에서 4GB 이상으로.</li>
+          <li><b>로딩 중에 꺼져요</b> → 메모리가 모자라요. 4단계에서 5GB 이상으로.</li>
           <li><kbd>F10</kbd>으로 쉐이더를 끄면 가장 크게 가벼워져요.</li>
           <li>비디오 설정에서 렌더 거리를 8청크 정도로 낮춰요.</li>
           <li>문제가 생기면 <kbd>F3</kbd> 좌표가 보이게 캡처해 디스코드에 올려 주세요.</li>
@@ -254,7 +291,6 @@
 <section class="sec music" id="music" data-sky="night">
   <div class="wrap">
     <header class="sec-head">
-      <p class="no">05 <span>SOUNDTRACK</span></p>
       <h2>서버를 위해 만든<br>오리지널 곡들</h2>
       <p class="sub">마을, 도로, 체육관, 리그. 지나가는 곳마다 음악이 바뀌어요.</p>
     </header>
@@ -277,7 +313,6 @@
 <section class="sec news" id="news" data-sky="night">
   <div class="wrap">
     <header class="sec-head">
-      <p class="no">06 <span>NOTICE</span></p>
       <h2>공지</h2>
     </header>
     <ul class="notices" id="notices"></ul>
@@ -297,6 +332,9 @@
   </div>
 </footer>
 
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
 <script src="config.js"></script>
 <script src="tracks.js"></script>
 <script src="app.js"></script>
