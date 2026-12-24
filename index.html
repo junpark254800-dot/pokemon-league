@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Hahmlet:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1225b">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -28,6 +28,7 @@
     <a href="#first">첫 기록</a>
     <a href="#regions">네 지방</a>
     <a href="#play">즐길 거리</a>
+    <a href="#made">직접 만든 것</a>
     <a href="#board">탑승 준비</a>
     <a href="#music">음악</a>
     <a href="#news">공지</a>
@@ -44,6 +45,7 @@
   <a href="#pass" data-stop="pass"><b>승차권</b></a>
   <a href="#regions" data-stop="regions"><b>네 지방</b></a>
   <a href="#play" data-stop="play"><b>즐길 거리</b></a>
+  <a href="#made" data-stop="made"><b>직접 만든 것</b></a>
   <a href="#board" data-stop="board"><b>탑승 준비</b></a>
   <a href="#music" data-stop="music"><b>음악</b></a>
   <a href="#news" data-stop="news"><b>공지</b></a>
@@ -151,11 +153,12 @@
 <!-- 02 REGIONS : 열차 창밖 여행 -->
 <section class="journey" id="regions" data-sky="morning" aria-label="네 지방 여행">
   <div class="j-stick">
-    <div class="j-win" id="jWin">
+    <div class="j-win" id="jWin" tabindex="0" role="group" aria-label="지방 풍경. 사진 위에서 휠을 돌리거나 좌우 화살표 키, 옆으로 밀기로 넘겨요">
       <div class="j-views" id="jViews"></div>
       <div class="j-tunnel" id="jTunnel" aria-hidden="true"></div>
       <div class="j-glass" aria-hidden="true"></div>
       <p class="j-place" id="jPlace"></p>
+      <p class="j-hint" id="jHint" aria-hidden="true"><span class="fine-p">사진 위에서 휠을 돌리면 다음 풍경으로</span><span class="touch-p">옆으로 밀면 다음 풍경으로</span></p>
     </div>
     <div class="j-sill wrap">
       <div class="j-sign" aria-hidden="true"><b id="jName"></b><i></i><span id="jPrev"></span><span id="jNext"></span></div>
@@ -198,6 +201,28 @@
       <li><img src="img/v16_runes.jpg" alt="각인석" loading="lazy"><div><h3>대장간</h3><p>+10까지 강화하고 각인석으로 세트 효과를.</p></div></li>
       <li><img src="img/r1_tower.jpg" alt="배틀 타워" loading="lazy"><div><h3>배틀 타워와 팩토리</h3><p>네 지방을 마친 뒤에도 끝나지 않아요.</p></div></li>
     </ul>
+  </div>
+</section>
+
+<!-- MADE BY US -->
+<section class="sec made" id="made" data-sky="sunset">
+  <div class="wrap made-in">
+    <header class="sec-head">
+      <h2>코블몬만 깔아서는<br>안 나오는 것들</h2>
+      <p class="sub">마인크래프트와 코블몬, 그리고 다른 분들이 만든 모드 위에 저희가 새로 만들어 얹은 부분이에요. 숫자는 서버 파일에서 직접 센 거예요.</p>
+    </header>
+    <ol class="made-l">
+      <li><b>45</b><div><h3>마을, 그리고 그 사이의 땅</h3><p>네 지방의 산과 강부터 새로 깎았어요. 건물은 지방마다 양식이 달라서, 지붕만 봐도 어느 지방인지 알 수 있어요.</p></div></li>
+      <li><b>707</b><div><h3>트레이너 팀</h3><p>길 위의 트레이너부터 챔피언까지 이 서버에 맞춰 짠 파티예요. 관장은 약점을 노리고, 포켓몬을 바꾸고, 메가진화도 써요.</p></div></li>
+      <li><b>437</b><div><h3>마을 의뢰</h3><p>누가 왜 부탁하는지까지 써 뒀어요. 끝내면 그 마을 사람들의 인사가 달라져요.</p></div></li>
+      <li><b>4,263</b><div><h3>박사님의 대답</h3><p>막히면 검색 대신 박사님께 물어보세요. 이 서버 기준으로 다시 쓴 답이 나와요.</p></div></li>
+      <li><b>31</b><div><h3>서버에만 있는 곡</h3><p>마을, 도로, 체육관, 리그. 아래 음악 칸에서 전부 들을 수 있어요.</p></div></li>
+      <li><b>66만</b><div><h3>줄의 게임 규칙</h3><p>전설이 나타나는 조건, 날씨, 열차, 의뢰. 이 서버를 굴리는 함수 26,224개의 길이예요.</p></div></li>
+    </ol>
+    <div class="made-x">
+      <h3>화면도 새로 그렸어요</h3>
+      <p>전투 화면, 포켓기어, 지어지는 대로 바뀌는 지도, 길 안내, 기믹 컷신까지 전용 모드로 만들었어요. 빛과 물, 날씨를 맡는 쉐이더 <b>League Horizon</b>도 이 서버를 위해 직접 쓴 거예요.</p>
+    </div>
   </div>
 </section>
 
@@ -247,10 +272,28 @@
       <li class="ticket" id="t5">
         <span class="tno">05</span>
         <h3>서버 접속</h3>
-        <div id="srvNone"><ol class="mini"><li>타이틀 화면 → <b>멀티플레이</b> → <b>직접 연결</b>.</li><li>서버 주소는 오픈하는 날 디스코드에 올릴게요.</li></ol></div>
-        <div id="srvBox" hidden><button class="srv" id="srvCopy" type="button"><code id="srv"></code><span id="srvMsg">복사</span></button><ol class="mini"><li>위 주소를 눌러 복사해요.</li><li>타이틀 화면 → <b>멀티플레이</b> → <b>직접 연결</b>을 눌러요.</li><li>주소 칸에 붙여넣고(<b>Ctrl+V</b>) <b>서버 참여</b>를 누르면 접속돼요.</li></ol></div>
+        <div id="srvNone"><ol class="mini"><li>타이틀 화면 → <b>멀티플레이</b> → <b>서버 추가</b>.</li><li>서버 주소는 오픈하는 날 디스코드에 올릴게요.</li></ol></div>
+        <div id="srvBox" hidden><button class="srv" id="srvCopy" type="button"><code id="srv"></code><span id="srvMsg">복사</span></button><ol class="mini"><li>위 주소를 눌러 복사해요.</li><li>타이틀 화면 → <b>멀티플레이</b> → <b>서버 추가</b>를 눌러요.</li><li><b>서버 이름</b>은 원하는 대로 짓고, <b>서버 주소</b> 칸에 붙여넣은 뒤(<b>Ctrl+V</b>) <b>완료</b>를 눌러요.</li><li>목록에 생긴 서버를 고르고 <b>서버 참여</b>를 눌러요. 다음부터는 목록에서 바로 들어가면 돼요.</li></ol></div>
       </li>
     </ol>
+
+    <section class="voice" id="voice" aria-labelledby="voiceH">
+      <div class="voice-h">
+        <h3 id="voiceH">게임 안에서 마이크 쓰기</h3>
+        <p>모드팩에 음성 채팅이 들어 있어요. 가까이 있는 친구 목소리가 거리에 따라 크고 작게 들려요. <b>처음에는 마이크가 꺼져 있으니</b> 한 번만 켜 주세요.</p>
+      </div>
+      <ol class="voice-s">
+        <li><h4><kbd>V</kbd> 키로 음성 채팅 창 열기</h4><p>서버에 들어온 다음 눌러요.</p></li>
+        <li><h4>마이크 그림을 눌러 음소거 풀기</h4><p>그림에 빗금이 없어지면 켜진 거예요.</p></li>
+        <li><h4><b>설정</b> → <b>마이크 선택</b></h4><p>쓰는 마이크를 골라요. 스피커도 같은 곳에서 바꿔요.</p></li>
+        <li><h4>마이크 테스트로 확인</h4><p>설정 창의 마이크 단추를 누르고 말하면 내 목소리가 들려요. 확인했으면 다시 눌러 꺼요.</p></li>
+      </ol>
+      <dl class="voice-q">
+        <div><dt>누를 때만 말하고 싶어요</dt><dd>음성 채팅 설정의 <b>인증 형식</b>을 「눌러서 말하기」로 바꾸고, 게임 설정 → 조작 → <b>음성 채팅</b>에서 「눌러서 말하기」 키를 정해요.</dd></div>
+        <div><dt>멀리 있는 친구와 말하고 싶어요</dt><dd>목소리는 48칸까지 닿아요. <kbd>V</kbd> 창의 <b>그룹</b>에서 방을 만들면 거리와 상관없이 들려요.</dd></div>
+        <div><dt>마이크가 목록에 없어요</dt><dd>Windows 설정 → 개인 정보 및 보안 → 마이크에서 <b>데스크톱 앱이 마이크에 액세스하도록 허용</b>을 켜고 게임을 다시 실행해요.</dd></div>
+      </dl>
+    </section>
 
     <div class="board-info">
       <section>
@@ -261,6 +304,7 @@
           <div><dt><kbd>J</kbd></dt><dd>진행 상황</dd></div>
           <div><dt><kbd>,</kbd></dt><dd>지방 지도</dd></div>
           <div><dt><kbd>K</kbd></dt><dd>화면 위 길 안내</dd></div>
+          <div><dt><kbd>V</kbd></dt><dd>음성 채팅</dd></div>
           <div><dt><kbd>F10</kbd></dt><dd>쉐이더 켜기 / 끄기</dd></div>
         </dl>
       </section>
@@ -335,8 +379,8 @@
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/lenis.min.js"></script>
-<script src="config.js"></script>
+<script src="config.js?v=1225b"></script>
 <script src="tracks.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=1225b"></script>
 </body>
 </html>

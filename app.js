@@ -71,10 +71,7 @@ R.forEach(function(r, i){
   var b = document.createElement("button"); b.type = "button"; b.textContent = r.name; b.style.setProperty("--c", r.col);
   b.addEventListener("click", function(){ goRegion(i); }); $("#jLine").appendChild(b);
 });
-function goRegion(i){
-  var span = jSec.offsetHeight - window.innerHeight, y = jSec.offsetTop + span * (i + .3) / R.length;
-  if (window.__lenis) window.__lenis.scrollTo(y, { duration:1.6 }); else window.scrollTo({ top:y, behavior:reduce ? "auto" : "smooth" });
-}
+function goRegion(i){ moveTo(i + .01, true); }
 function journey(p){              // p: 0 ~ 4
   p = Math.max(0, Math.min(R.length - .0001, p));
   var i = Math.floor(p), f = p - i, r = R[i], n = r.shots.length, j = Math.min(n - 1, Math.floor(f * n)), g = f * n - j;
@@ -101,9 +98,36 @@ if (window.gsap && window.ScrollTrigger){
     ln.on("scroll", ScrollTrigger.update); gsap.ticker.add(function(t){ ln.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
     document.documentElement.style.scrollBehavior = "auto";
   }
-  var jp = { v:0 };
-  gsap.to(jp, { v:R.length, ease:"none", scrollTrigger:{ trigger:jSec, start:"top top", end:"bottom bottom", scrub:reduce ? true : .6 }, onUpdate:function(){ journey(jp.v); } });
 }
+
+/* 지방 사진: 사진 위에서만 휠·밀기·화살표로 넘어가고, 밖에서는 평소처럼 사이트가 스크롤돼요 */
+var jp = { v:0 }, jGoal = 0, jWin = $("#jWin"), jHint = $("#jHint"), jMax = R.length - .001, jEndAt = 0;
+function moveTo(v, slow){
+  jGoal = Math.max(0, Math.min(jMax, v));
+  if (window.gsap && !reduce) gsap.to(jp, { v:jGoal, duration:slow ? 1.1 : .55, ease:slow ? "power2.inOut" : "power2.out", overwrite:true, onUpdate:function(){ journey(jp.v); } });
+  else { jp.v = jGoal; journey(jp.v); }
+}
+function used(){ jHint.classList.add("gone"); }
+jWin.addEventListener("wheel", function(e){
+  if (e.ctrlKey) return;                                   // 확대·축소
+  var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (e.deltaMode === 1) d *= 33; else if (e.deltaMode === 2) d *= 400;
+  if (!d) return;
+  var b = jWin.getBoundingClientRect(), seen = Math.min(b.bottom, window.innerHeight) - Math.max(b.top, 0);
+  if (seen < Math.min(b.height, window.innerHeight) * .75) return;      // 사진이 화면에 다 들어오기 전에는 사이트 스크롤
+  var end = d > 0 ? jGoal >= jMax : jGoal <= 0, now = Date.now();
+  if (end && now - jEndAt > 350) return;                   // 첫 장·마지막 장에서는 사이트가 이어서 스크롤
+  e.preventDefault(); e.stopPropagation(); jEndAt = now;
+  if (!end){ used(); moveTo(jGoal + Math.max(-200, Math.min(200, d)) / 600); }
+}, { passive:false });
+jWin.addEventListener("keydown", function(e){
+  var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+  e.preventDefault(); used(); moveTo((Math.floor(jGoal * 3 + .001) + k) / 3 + .02);
+});
+var tx = null, tv0 = 0;
+jWin.addEventListener("pointerdown", function(e){ if (e.pointerType !== "mouse" || e.button === 0){ tx = e.clientX; tv0 = jGoal; if (jWin.setPointerCapture) jWin.setPointerCapture(e.pointerId); } });
+jWin.addEventListener("pointermove", function(e){ if (tx === null) return; var dx = tx - e.clientX; if (Math.abs(dx) > 6){ used(); moveTo(tv0 + dx / jWin.clientWidth * .7); } });
+["pointerup","pointercancel"].forEach(function(n){ jWin.addEventListener(n, function(){ tx = null; }); });
 
 /* ---------- music ---------- */
 var audio = $("#audio"), cur = 0, group = "전체", dragging = false;
