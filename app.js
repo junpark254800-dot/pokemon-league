@@ -29,6 +29,16 @@ if (S.server){
   });
 }
 
+/* ---------- first records (config.js records) ---------- */
+(function () {
+  var r = S.records || {}, of = { gyms: 32, legends: 53 };
+  document.querySelectorAll("[data-rec]").forEach(function (b) {
+    var k = b.getAttribute("data-rec"), v = r[k];
+    if (of[k]) b.textContent = (Number(v) || 0) + " / " + of[k];
+    else if (v) b.textContent = v;
+  });
+})();
+
 /* ---------- departure board ---------- */
 var pad = function(n){ return (n < 10 ? "0" : "") + n; };
 var statusBox = $("#statusFlaps");
