@@ -85,6 +85,8 @@ body.in-journey .rail{opacity:0;pointer-events:none}
 .hero h1{font:700 clamp(38px,5.6vw,72px)/1.18 var(--serif);letter-spacing:-.02em;margin:22px 0 20px;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--ivory);}
 .hero .lede{font-size:18px;color:var(--ivory2);max-width:34em}
+.readfirst{margin-top:22px;max-width:36em;padding-left:16px;border-left:3px solid var(--gold);color:var(--ivory2);font-size:16px;line-height:1.7}
+.readfirst b{color:var(--ivory)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .ver{margin-top:12px;font-size:13px;color:var(--mute)}
 .ver b{color:var(--ivory2);font-weight:600}
