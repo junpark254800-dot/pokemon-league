@@ -242,7 +242,8 @@ body.in-journey .rail{opacity:0;pointer-events:none}
 .made-x p b{color:#231a14}
 
 /* 마이크 안내 */
-.voice{margin-top:14px;padding:34px 34px 30px;border:1px solid var(--line2);border-radius:4px;background:var(--panel)}
+.mic{padding-bottom:0}
+.voice{padding:34px 34px 30px;border:1px solid var(--line2);border-radius:4px;background:var(--panel)}
 .voice-h{display:grid;grid-template-columns:auto 1fr;gap:8px 44px;align-items:baseline}
 .voice-h h3{font:700 24px/1.35 var(--serif)}
 .voice-h p{color:var(--ivory2);font-size:15px}

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Hahmlet:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="style.css?v=1225f">
+<link rel="stylesheet" href="style.css?v=1225g">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -64,7 +64,7 @@
       <p class="kicker rise" style="--d:0"><span class="pulse" aria-hidden="true"></span><span id="kicker">오픈 준비 중</span></p>
       <h1 class="rise" style="--d:1">새싹마을행<br>첫 열차가 <em id="h1em">곧 출발해요</em></h1>
       <p class="lede rise" style="--d:2">친구들과 같은 출발선에서 걷는 마인크래프트 포켓몬 서버. <br class="pc">네 지방, 서른두 개의 배지, 그리고 서버에 단 한 명뿐인 전설.</p>
-      <p class="readfirst rise" style="--d:2"><b>시작하기 전에 이 사이트를 끝까지 한번 읽어 보는 걸 추천해요.</b> 처음 할 일, 직업, 서버에만 있는 것들을 알고 들어가면 덜 헤매요. 설치와 접속 방법은 맨 마지막에 있어요.</p>
+      <p class="readfirst rise" style="--d:2"><b>시작하기 전에 이 사이트를 끝까지 한번 읽어 보는 걸 추천해요.</b> 처음 할 일, 직업, 서버에만 있는 것들을 알고 들어가면 덜 헤매요. 마이크 켜는 법과 설치·접속 방법은 맨 마지막에 있어요.</p>
       <div class="cta rise" style="--d:3">
         <a class="btn gold" href="#guide">처음부터 읽기</a>
         <a class="btn line" href="#board">설치·접속</a>
@@ -302,6 +302,28 @@
 </section>
 
 <!-- 04 BOARDING -->
+<section class="sec mic" data-sky="night" aria-label="음성 채팅 안내">
+  <div class="wrap">
+    <section class="voice" id="voice" aria-labelledby="voiceH">
+      <div class="voice-h">
+        <h3 id="voiceH">게임 안에서 마이크 쓰기</h3>
+        <p>모드팩에 음성 채팅이 들어 있어요. 가까이 있는 친구 목소리가 거리에 따라 크고 작게 들려요. <b>처음에는 마이크가 꺼져 있으니</b> 한 번만 켜 주세요.</p>
+      </div>
+      <ol class="voice-s">
+        <li><h4><kbd>V</kbd> 키로 음성 채팅 창 열기</h4><p>서버에 들어온 다음 눌러요.</p></li>
+        <li><h4>마이크 그림을 눌러 음소거 풀기</h4><p>그림에 빗금이 없어지면 켜진 거예요.</p></li>
+        <li><h4><b>설정</b> → <b>마이크 선택</b></h4><p>쓰는 마이크를 골라요. 스피커도 같은 곳에서 바꿔요.</p></li>
+        <li><h4>마이크 테스트로 확인</h4><p>설정 창의 마이크 단추를 누르고 말하면 내 목소리가 들려요. 확인했으면 다시 눌러 꺼요.</p></li>
+      </ol>
+      <dl class="voice-q">
+        <div><dt>누를 때만 말하고 싶어요</dt><dd>음성 채팅 설정의 <b>인증 형식</b>을 「눌러서 말하기」로 바꾸고, 게임 설정 → 조작 → <b>음성 채팅</b>에서 「눌러서 말하기」 키를 정해요.</dd></div>
+        <div><dt>멀리 있는 친구와 말하고 싶어요</dt><dd>목소리는 48칸까지 닿아요. <kbd>V</kbd> 창의 <b>그룹</b>에서 방을 만들면 거리와 상관없이 들려요.</dd></div>
+        <div><dt>마이크가 목록에 없어요</dt><dd>Windows 설정 → 개인 정보 및 보안 → 마이크에서 <b>데스크톱 앱이 마이크에 액세스하도록 허용</b>을 켜고 게임을 다시 실행해요.</dd></div>
+      </dl>
+    </section>
+  </div>
+</section>
+
 <section class="sec board" id="board" data-sky="dawn">
   <div class="wrap">
     <header class="sec-head">
@@ -352,23 +374,6 @@
       </li>
     </ol>
 
-    <section class="voice" id="voice" aria-labelledby="voiceH">
-      <div class="voice-h">
-        <h3 id="voiceH">게임 안에서 마이크 쓰기</h3>
-        <p>모드팩에 음성 채팅이 들어 있어요. 가까이 있는 친구 목소리가 거리에 따라 크고 작게 들려요. <b>처음에는 마이크가 꺼져 있으니</b> 한 번만 켜 주세요.</p>
-      </div>
-      <ol class="voice-s">
-        <li><h4><kbd>V</kbd> 키로 음성 채팅 창 열기</h4><p>서버에 들어온 다음 눌러요.</p></li>
-        <li><h4>마이크 그림을 눌러 음소거 풀기</h4><p>그림에 빗금이 없어지면 켜진 거예요.</p></li>
-        <li><h4><b>설정</b> → <b>마이크 선택</b></h4><p>쓰는 마이크를 골라요. 스피커도 같은 곳에서 바꿔요.</p></li>
-        <li><h4>마이크 테스트로 확인</h4><p>설정 창의 마이크 단추를 누르고 말하면 내 목소리가 들려요. 확인했으면 다시 눌러 꺼요.</p></li>
-      </ol>
-      <dl class="voice-q">
-        <div><dt>누를 때만 말하고 싶어요</dt><dd>음성 채팅 설정의 <b>인증 형식</b>을 「눌러서 말하기」로 바꾸고, 게임 설정 → 조작 → <b>음성 채팅</b>에서 「눌러서 말하기」 키를 정해요.</dd></div>
-        <div><dt>멀리 있는 친구와 말하고 싶어요</dt><dd>목소리는 48칸까지 닿아요. <kbd>V</kbd> 창의 <b>그룹</b>에서 방을 만들면 거리와 상관없이 들려요.</dd></div>
-        <div><dt>마이크가 목록에 없어요</dt><dd>Windows 설정 → 개인 정보 및 보안 → 마이크에서 <b>데스크톱 앱이 마이크에 액세스하도록 허용</b>을 켜고 게임을 다시 실행해요.</dd></div>
-      </dl>
-    </section>
 
     <div class="board-info">
       <section>
@@ -422,8 +427,8 @@
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/lenis.min.js"></script>
-<script src="config.js?v=1225f"></script>
+<script src="config.js?v=1225g"></script>
 <script src="tracks.js"></script>
-<script src="app.js?v=1225f"></script>
+<script src="app.js?v=1225g"></script>
 </body>
 </html>
