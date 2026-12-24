@@ -376,6 +376,8 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;font-size:12px;text-alig
 .rumors p{font:600 19px/1.65 var(--serif)}
 .rumors footer{display:flex;justify-content:space-between;font-size:14px;color:#6d5d4f}
 .rumors footer b{color:var(--crimson)}
+.rumors .taken{background:#d9ccb2}
+.rumors .taken footer b{color:#2a1f17}
 @keyframes rumor{from{opacity:0;transform:translateY(12px)}}
 
 /* 승차권 만들기 */

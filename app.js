@@ -241,10 +241,11 @@ var RU = [
   ["남해 제도","해저 기지 깊은 수조실에서 밤마다 누군가 옛 노래를 부른다고 한다."]
 ], ruAt = 0;
 function rumors(){
-  var box = $("#rumors"); box.innerHTML = "";
+  var own = S.owners || {}, box = $("#rumors"); box.innerHTML = "";
   for (var i = 0; i < 3; i++){
     var r = RU[(ruAt + i) % RU.length], el = document.createElement("article");
     el.innerHTML = "<p></p><footer><span></span><b>주인 없음</b></footer>"; $("p", el).textContent = r[1]; $("span", el).textContent = r[0];
+    var o = own[(ruAt + i) % RU.length + 1]; if (o){ $("b", el).textContent = "주인 " + o; el.className = "taken"; }
     if (!reduce) el.style.animationDelay = i * 90 + "ms"; box.appendChild(el);
   }
   ruAt = (ruAt + 3) % RU.length;
