@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Hahmlet:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="style.css?v=1225g">
+<link rel="stylesheet" href="style.css?v=1225h">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -157,7 +157,7 @@
       <li><b>45</b><div><h3>마을, 그리고 그 사이의 땅</h3><p>네 지방의 산과 강부터 새로 깎았어요. 건물은 지방마다 양식이 달라서, 지붕만 봐도 어느 지방인지 알 수 있어요.</p></div></li>
       <li><b>707</b><div><h3>트레이너 팀</h3><p>길 위의 트레이너부터 챔피언까지 이 서버에 맞춰 짠 파티예요. 관장은 약점을 노리고, 포켓몬을 바꾸고, 메가진화도 써요.</p></div></li>
       <li><b>437</b><div><h3>마을 의뢰</h3><p>누가 왜 부탁하는지까지 써 뒀어요. 끝내면 그 마을 사람들의 인사가 달라져요.</p></div></li>
-      <li><b>4,263</b><div><h3>박사님의 대답</h3><p>막히면 검색 대신 박사님께 물어보세요. 이 서버 기준으로 다시 쓴 답이 나와요.</p></div></li>
+      <li><b>46,444</b><div><h3>박사님의 대답</h3><p>막히면 검색 대신 박사님께 물어보세요. 이 서버 기준으로 쓴 답이 나와요.</p></div></li>
       <li><b>31</b><div><h3>서버에만 있는 곡</h3><p>마을, 도로, 체육관, 리그. 아래 음악 칸에서 전부 들을 수 있어요.</p></div></li>
       <li><b>66만</b><div><h3>줄의 게임 규칙</h3><p>전설이 나타나는 조건, 날씨, 열차, 의뢰. 이 서버를 굴리는 함수 26,224개의 길이예요.</p></div></li>
     </ol>
@@ -266,6 +266,25 @@
       <li><img src="img/v16_runes.jpg" alt="각인석" loading="lazy"><div><h3>대장간</h3><p>+10까지 강화하고 각인석으로 세트 효과를.</p></div></li>
       <li><img src="img/r1_tower.jpg" alt="배틀 타워" loading="lazy"><div><h3>배틀 타워와 팩토리</h3><p>네 지방을 마친 뒤에도 끝나지 않아요.</p></div></li>
     </ul>
+  </div>
+</section>
+
+<section class="sec prof" id="prof" data-sky="morning">
+  <div class="wrap prof-in">
+    <div>
+      <header class="sec-head"><h2>모르는 건<br>박사님에게</h2><p class="sub">검색창을 열거나 친구를 기다리지 않아도 돼요. 게임 안에서 바로 물어보면 이 서버 기준으로 답해 줘요.</p></header>
+      <dl class="prof-n">
+        <div><dt>미리 써 둔 답</dt><dd>46,444개</dd></div>
+        <div><dt>물으면 바로 계산하는 답</dt><dd>약 185만 가지</dd></div>
+      </dl>
+      <p class="prof-g"><b>물어볼수록 똑똑해져요.</b> 못 알아들은 말을 다시 물어보고, 도움 됐는지 눌러 주면 박사님이 그 말뜻을 배워서 다음 사람에게 바로 답해요. 사투리도, 줄임말도, 틀리게 쓴 이름도 웬만하면 알아들어요.</p>
+      <p class="prof-w">포켓기어에서 「박사님께 물어보기」를 누르거나 채팅에 <code>/ask</code></p>
+    </div>
+    <div class="talk">
+      <div class="talk-log" aria-live="polite"><p class="q" id="profQ"></p><p class="a" id="profA"></p></div>
+      <div class="talk-qs" id="profList" role="group" aria-label="물어볼 만한 질문"></div>
+      <p class="talk-c">서버에서 실제로 나온 답이에요. 질문을 눌러 보세요.</p>
+    </div>
   </div>
 </section>
 
@@ -427,8 +446,8 @@
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/lenis.min.js"></script>
-<script src="config.js?v=1225g"></script>
+<script src="config.js?v=1225h"></script>
 <script src="tracks.js"></script>
-<script src="app.js?v=1225g"></script>
+<script src="app.js?v=1225h"></script>
 </body>
 </html>
