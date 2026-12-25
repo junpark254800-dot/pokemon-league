@@ -8,8 +8,8 @@ window.SITE = {
   open: true,
 
   // 출발 예정일 (오픈 준비 중일 때 보여요)
-  when: "12.26 토 / 12.27 일",
-  whenLong: "이번 주 토요일(12월 26일)이나 일요일(27일)",
+  when: "12.25 금",
+  whenLong: "오늘(12월 25일)",
 
   // 모드팩 다운로드 링크 — open 을 true 로 바꾸기 전에 출시 모드팩 링크를 넣어 주세요
   download: "https://drive.google.com/file/d/1weCyyVmUzzFeqXgj-aAgQ6MCJfzILxjm/view?usp=sharing",
