@@ -21,7 +21,7 @@ window.SITE = {
   server: "tangy-wolf320.modrinth.gg",
 
   // 디스코드 초대 링크 — 비워 두면 버튼이 숨겨져요
-  discord: "",
+  discord: "https://discord.gg/DScfz677N",
 
   // 리그 카드 사이트 — 비워 두면 숨겨져요
   cards: "https://league-cards.psi254800-3cc.workers.dev",
