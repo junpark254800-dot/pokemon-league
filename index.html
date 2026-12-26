@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>
+/* 들어올 때는 항상 맨 위에서 시작: 지난 위치 복원 끄기 + 주소 끝 #이름 지우기 */
+(function(){
+  var clean = function(){ if (location.hash) history.replaceState(history.state, "", location.pathname + location.search); };
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  clean();
+  window.addEventListener("hashchange", clean);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>포켓몬 리그 — 12월 25일 출발</title>
@@ -182,7 +191,7 @@
 <!-- FIRST RECORDS -->
 <section class="sec first" id="first" data-sky="night">
   <div class="wrap">
-    <header class="sec-head"><h2>아직 아무 이름도<br>적히지 않았어요</h2><p class="sub">첫 배지를 딴 사람, 첫 챔피언, 전설을 데려간 단 한 명. 서버가 열리는 날에는 전부 빈칸이에요.</p></header>
+    <header class="sec-head"><h2>빈칸에 이름이<br>적히기 시작했어요</h2><p class="sub">첫 배지를 딴 사람, 첫 챔피언, 전설을 데려간 단 한 명. 서버에서 나온 기록을 확인해 옮겨 적어요.</p></header>
     <ol class="ledger">
       <li><span>푸른들 첫 챔피언</span><i></i><b data-rec="champ1">비어 있음</b></li>
       <li><span>백암산 첫 챔피언</span><i></i><b data-rec="champ2">비어 있음</b></li>
@@ -448,7 +457,7 @@
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/lenis.min.js"></script>
-<script src="config.js?v=1227b"></script>
+<script src="config.js?v=1227c"></script>
 <script src="tracks.js"></script>
 <script src="app.js?v=1227a"></script>
 </body>
