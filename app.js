@@ -31,7 +31,7 @@ if (S.server){
 
 /* ---------- first records (config.js records) ---------- */
 (function () {
-  var r = S.records || {}, of = { gyms: 32, legends: 61 };
+  var r = S.records || {}, of = { gyms: 32, legends: 62 };
   document.querySelectorAll("[data-rec]").forEach(function (b) {
     var k = b.getAttribute("data-rec"), v = r[k];
     if (of[k]) b.textContent = (Number(v) || 0) + " / " + of[k];
